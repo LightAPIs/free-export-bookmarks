@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'node:path';
-import packageInfo from './package.json';
+import packageInfo from './package.json' with { type: 'json' };
 import HTMLLocation from 'rollup-plugin-html-location';
 import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-vue-components/vite';
@@ -19,12 +19,12 @@ const htmlNames = ['index'];
 const jsNames = ['background'];
 const pages = {};
 htmlNames.forEach(name => {
-  pages[name] = path.resolve(__dirname, `src/${name}/index.html`);
+  pages[name] = path.resolve(import.meta.dirname, `src/${name}/index.html`);
 });
 jsNames.forEach(name => {
-  pages[name] = path.resolve(__dirname, `src/${name}/index.ts`);
+  pages[name] = path.resolve(import.meta.dirname, `src/${name}/index.ts`);
 });
-const outDir = `${path.resolve(__dirname, modeDir, browserName)}`;
+const outDir = `${path.resolve(import.meta.dirname, modeDir, browserName)}`;
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -41,7 +41,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
+      '@': path.resolve(import.meta.dirname, 'src'),
     },
   },
   publicDir: 'src/assets',
