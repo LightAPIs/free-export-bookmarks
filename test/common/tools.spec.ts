@@ -44,6 +44,34 @@ describe('tools/htmlFileGenerator', function () {
     expect(res).to.be.eq(expected);
   });
 
+  it('bookmarklet with special characters in url', async function () {
+    const bookmarkletUrl = 'javascript:void((function(){const r=/\\b(https?:\\/\\/[^\\s"<>]+)/ig;if(a&&b){alert("<ok>")}})())';
+    const res = await htmlFileGenerator(
+      [
+        {
+          ...simpleNode[0],
+          children: [
+            {
+              id: '10001',
+              parentId: '1',
+              index: 0,
+              dateAdded: 1662359122122,
+              title: 'Bookmarklet',
+              url: bookmarkletUrl,
+              syncing: false,
+            },
+          ],
+        },
+      ],
+      {},
+    );
+    const expected = readFile('bookmarklet');
+    expect(res).to.be.eq(expected);
+    const container = document.createElement('div');
+    container.innerHTML = res;
+    expect(container.querySelector('a')?.getAttribute('href')).to.be.eq(bookmarkletUrl);
+  });
+
   it('simple with includeIcon', async function () {
     const res = await htmlFileGenerator(simpleNode, {
       includeIcon: true,

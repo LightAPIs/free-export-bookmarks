@@ -41,6 +41,15 @@ function htmlEncode(html: string) {
 }
 
 /**
+ * Escape HTML characters for attribute values wrapped in double quotes.
+ * @param value attribute value
+ * @returns
+ */
+function htmlAttrEncode(value: string) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+}
+
+/**
  * Get image base64 code.
  * @see https://blog.csdn.net/DeMonliuhui/article/details/79731359
  * @param src image address
@@ -142,7 +151,7 @@ ${space}</DL><p>`;
 ${settings.noParentFolders ? (isNoOther ? '    ' : '        ') : space}<HR>`;
       } else {
         html += `
-${settings.noParentFolders ? (isNoOther ? '    ' : '        ') : space}<DT><A HREF="${item.url}"${
+${settings.noParentFolders ? (isNoOther ? '    ' : '        ') : space}<DT><A HREF="${htmlAttrEncode(item.url ?? '')}"${
           settings.includeDate ? ' ADD_DATE="' + (item.dateAdded ? item.dateAdded.toString().slice(0, 10) : '0') + '"' : ''
         }${settings.includeIcon ? ' ICON="' + (await getIcon(item.url)) + '"' : ''}>${htmlEncode(item.title)}</A>`;
       }
